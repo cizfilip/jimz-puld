@@ -1,0 +1,65 @@
+[
+    {
+        "question":  "Letos má být, dle ministra pro živ. prostředí, Libora Ambrožka, vybráno přibližně:",
+        "a":  "120 tun baterií",
+        "b":  "100 tun baterií",
+        "c":  "125 tun baterií",
+        "correct":  "a"
+    },
+    {
+        "question":  "Bizon je latinsky:",
+        "a":  "Bison femur",
+        "b":  "Bison Bison",
+        "c":  "Pták Pták",
+        "correct":  "b"
+    },
+    {
+        "question":  "Množství dusíku, které smrky bez problému snesou, je:",
+        "a":  "3 krát nižší, než u borovic",
+        "b":  "několikanásobně vyšší",
+        "c":  "neomezené",
+        "correct":  "b"
+    },
+    {
+        "question":  "Cigarety West jsou:",
+        "a":  "příliš silné",
+        "b":  "zdraví škodlivé",
+        "c":  "docela dobré",
+        "correct":  "c"
+    },
+    {
+        "question":  "Mezi přírodní narkotika nepatří:",
+        "a":  "morfin",
+        "b":  "methadon",
+        "c":  "thebain",
+        "correct":  "b"
+    },
+    {
+        "question":  "Své jméno dostal tabák po francouzském velvyslanci v Portugalsku, jménem:",
+        "a":  "Joan Nicot",
+        "b":  "Jean Nicot",
+        "c":  "Joan Nicotin",
+        "correct":  "b"
+    },
+    {
+        "question":  "Zemědělství tvoří v Ománu:",
+        "a":  "24 procent HDP",
+        "b":  "25 procent HDP",
+        "c":  "27 procent HDP",
+        "correct":  "c"
+    },
+    {
+        "question":  "Hlavním městem Francie je:",
+        "a":  "Berlín",
+        "b":  "New York",
+        "c":  "není",
+        "correct":  "c"
+    },
+    {
+        "question":  "Za rodné číslo manželů Wagendorfových nabízí paparazzi:",
+        "a":  "půl milionu korun",
+        "b":  "doživotní rentu",
+        "c":  "doživotní rentu",
+        "correct":  "a"
+    }
+]

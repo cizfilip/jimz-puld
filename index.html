@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JIMZ pulD</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Start / Launcher Screen (mirrors original Form1.frm) -->
+  <div id="start-screen" class="overlay-screen">
+    <div class="launcher-card">
+      <header class="launcher-header">
+        <h1>JIMZ pulD</h1>
+        <p class="subtitle">Josephova pouť krajem plným polovičního dobrodružství a záhad</p>
+        <p class="copyright">© 2007 Bob Fightmore &amp; Val Rozmbar</p>
+      </header>
+
+      <div class="mode-bar">
+        <span class="mode-label">Režim průchodu (<code>JIMMY.jmz</code>):</span>
+        <div class="mode-toggle" role="group" aria-label="Playthrough mode">
+          <button type="button" id="btn-mode-1" class="mode-btn active">1. průchod (CHOD / SKOC)</button>
+          <button type="button" id="btn-mode-2" class="mode-btn">2. průchod (RIGHT / SPACE)</button>
+        </div>
+      </div>
+
+      <div id="controls-panel" class="controls-grid">
+        <fieldset>
+          <legend>Ovládání Jimmyho:</legend>
+          <p id="ctrl-jimmy"></p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Ovládání inventáře:</legend>
+          <p>
+            <strong>Levý Shift</strong> – Aktivace inventáře (pokud je právě k dispozici)<br>
+            <strong>Levý Shift + Šipky</strong> – Výběr předmětu (knihy)<br>
+            <strong>Levý Shift + Enter</strong> – Otevření vybrané knihy
+          </p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Ovládání testu ze všeho:</legend>
+          <p>
+            <strong>Šipka dolů</strong> – Další otázka &nbsp;::&nbsp; <strong>Šipka nahoru</strong> – Předchozí otázka<br>
+            <strong>Šipky vlevo / vpravo</strong> – Výběr odpovědi<br>
+            <strong>Enter</strong> – ODEVZDÁNÍ TESTU
+          </p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Pěchování kachny (je-li kachna k dispozici):</legend>
+          <p>
+            <strong>P + Šipka doprava</strong> – Kroucení krku doprava<br>
+            <strong>P + Page Down</strong> – Topení kachny
+          </p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Ostatní ovládání:</legend>
+          <p>
+            <strong>Esc</strong> – Přeskočit úvod / Zavřít knihu / Konec hry<br>
+            <strong>F12</strong> (držet) – Tajný obrázek
+          </p>
+        </fieldset>
+      </div>
+
+      <div class="launcher-actions">
+        <button type="button" id="btn-start" class="start-btn" disabled>Načítám grafiku…</button>
+        <div class="load-progress">
+          <div id="load-bar" class="load-bar"></div>
+        </div>
+        <p id="load-status" class="load-status">Připravuji hru…</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Apology Modal shown in Playthrough 2 (mirrors original frmOvladani.frm) -->
+  <div id="apology-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="apology-title">
+    <div class="apology-box">
+      <h2 id="apology-title">Odpusťte autorům nepovolený vstup do počítače a následný přepis softwaru!</h2>
+      <p id="apology-body"></p>
+      <div class="apology-actions">
+        <button type="button" id="btn-apology-ok" class="classic-btn">V POHO</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick In-Game Controls Modal -->
+  <div id="help-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <div class="help-box">
+      <h2 id="help-title">Nápověda ovládání</h2>
+      <div id="help-content"></div>
+      <div class="apology-actions">
+        <button type="button" id="btn-help-close" class="classic-btn">Zavřít</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Responsive Game Viewport -->
+  <main id="game-viewport" class="hidden">
+    <div id="hud-toolbar" class="hud-toolbar">
+      <button type="button" id="btn-mute" title="Zvuk zap/vyp">🔊 Zvuk</button>
+      <button type="button" id="btn-help" title="Nápověda ovládání">? Ovládání</button>
+      <button type="button" id="btn-fullscreen" title="Celá obrazovka">⛶ Celá obr.</button>
+      <button type="button" id="btn-menu" title="Zpět do menu">⌂ Menu</button>
+    </div>
+    <canvas id="game-canvas" width="1024" height="768" tabindex="0"></canvas>
+  </main>
+
+  <!-- Data & Engine Scripts (classic scripts so it works on both http:// and file://) -->
+  <script src="assets/data/game-data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/assets.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/bonusQuest.js"></script>
+  <script src="js/inventory.js"></script>
+  <script src="js/books.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/jump.js"></script>
+  <script src="js/dialogue.js"></script>
+  <script src="js/introEnding.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

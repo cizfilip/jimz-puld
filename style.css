@@ -1,0 +1,369 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: #000;
+  color: #fff;
+  font-family: Arial, "Segoe UI", sans-serif;
+  overflow: hidden;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ---------- Launcher / Start Screen (Form1.frm style) ---------- */
+
+.overlay-screen {
+  position: fixed;
+  inset: 0;
+  overflow-y: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: radial-gradient(circle at top, #181818 0%, #000 70%);
+}
+
+.launcher-card {
+  width: min(760px, 100%);
+  background: #050505;
+  border: 2px solid #444;
+  border-radius: 10px;
+  padding: 20px 24px 22px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.85);
+}
+
+.launcher-header {
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.launcher-header h1 {
+  margin: 0;
+  font-family: "Arial Black", Arial, sans-serif;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  letter-spacing: 0.08em;
+  color: #fff;
+}
+
+.subtitle {
+  margin: 4px 0 2px;
+  font-size: 0.98rem;
+  color: #d6d6d6;
+}
+
+.copyright {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #888;
+}
+
+.mode-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  background: #121212;
+  border: 1px solid #333;
+  border-radius: 6px;
+}
+
+.mode-label {
+  font-size: 0.85rem;
+  color: #ccc;
+}
+
+.mode-label code {
+  background: #222;
+  color: #ffe066;
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+
+.mode-toggle {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mode-btn {
+  cursor: pointer;
+  border: 1px solid #555;
+  background: #1d1d1d;
+  color: #ddd;
+  padding: 6px 10px;
+  border-radius: 4px;
+  font-size: 0.82rem;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.mode-btn:hover {
+  border-color: #999;
+}
+
+.mode-btn.active {
+  background: #dd4827;
+  border-color: #ff6b4a;
+  color: #fff;
+  font-weight: bold;
+}
+
+.controls-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.controls-grid fieldset {
+  border: 1px solid #666;
+  border-radius: 4px;
+  padding: 8px 14px 10px;
+  margin: 0;
+  background: #000;
+}
+
+.controls-grid legend {
+  padding: 0 6px;
+  font-family: "Arial Black", Arial, sans-serif;
+  font-size: 0.9rem;
+  color: #fff;
+}
+
+.controls-grid p {
+  margin: 2px 0 0;
+  font-size: 0.86rem;
+  line-height: 1.48;
+  color: #e6e6e6;
+}
+
+.launcher-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.start-btn {
+  cursor: pointer;
+  padding: 12px 32px;
+  min-width: 240px;
+  font-family: "Arial Black", Arial, sans-serif;
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+  color: #000;
+  background: #f5d328;
+  border: 2px solid #fff099;
+  border-radius: 6px;
+  transition: transform 0.1s, background 0.15s;
+}
+
+.start-btn:hover:not(:disabled) {
+  background: #ffe047;
+  transform: translateY(-1px);
+}
+
+.start-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.start-btn:disabled {
+  cursor: wait;
+  background: #555;
+  border-color: #777;
+  color: #ccc;
+}
+
+.load-progress {
+  width: min(360px, 100%);
+  height: 8px;
+  background: #222;
+  border: 1px solid #444;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.load-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #dd4827, #f5d328);
+  transition: width 0.12s linear;
+}
+
+.load-status {
+  margin: 0;
+  font-size: 0.82rem;
+  color: #aaa;
+  min-height: 1.2em;
+}
+
+/* ---------- Classic VB6 Modals (frmOvladani.frm & Help) ---------- */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.88);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 50;
+}
+
+.apology-box {
+  width: min(860px, 100%);
+  max-height: 92vh;
+  overflow-y: auto;
+  background: #000;
+  border: 3px solid #c00;
+  padding: 26px 32px;
+  box-shadow: 0 24px 80px rgba(255, 0, 0, 0.2);
+}
+
+.apology-box h2 {
+  margin: 0 0 18px;
+  font-family: "Arial Black", Arial, sans-serif;
+  font-size: clamp(1.3rem, 3vw, 2.2rem);
+  line-height: 1.22;
+  color: #ff1a1a;
+}
+
+.apology-box p {
+  margin: 0 0 22px;
+  font-size: clamp(0.95rem, 1.8vw, 1.2rem);
+  line-height: 1.55;
+  color: #fff;
+  white-space: pre-line;
+}
+
+.help-box {
+  width: min(620px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #101010;
+  border: 2px solid #777;
+  border-radius: 8px;
+  padding: 20px 24px;
+}
+
+.help-box h2 {
+  margin: 0 0 12px;
+  font-family: "Arial Black", Arial, sans-serif;
+  font-size: 1.25rem;
+  color: #f5d328;
+}
+
+.help-box p {
+  margin: 0 0 10px;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: #eee;
+}
+
+.apology-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.classic-btn {
+  cursor: pointer;
+  min-width: 140px;
+  padding: 10px 24px;
+  background: #c0c0c0;
+  color: #000;
+  font-weight: bold;
+  font-size: 0.95rem;
+  border: 2px solid;
+  border-color: #fff #555 #555 #fff;
+}
+
+.classic-btn:hover {
+  background: #d8d8d8;
+}
+
+.classic-btn:active {
+  border-color: #555 #fff #fff #555;
+}
+
+/* ---------- Full-Viewport Responsive Game Stage ---------- */
+
+#game-viewport {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+  overflow: hidden;
+}
+
+#game-canvas {
+  display: block;
+  outline: none;
+  background: #000;
+  image-rendering: auto;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.9);
+}
+
+.hud-toolbar {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  z-index: 20;
+  opacity: 0.42;
+  transition: opacity 0.2s ease;
+}
+
+.hud-toolbar:hover,
+.hud-toolbar:focus-within {
+  opacity: 1;
+}
+
+.hud-toolbar button {
+  cursor: pointer;
+  background: rgba(15, 15, 15, 0.85);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 4px;
+  padding: 4px 9px;
+  font-size: 0.78rem;
+  font-family: Arial, sans-serif;
+  backdrop-filter: blur(4px);
+}
+
+.hud-toolbar button:hover {
+  background: rgba(221, 72, 39, 0.9);
+  border-color: #fff;
+}
+
+@media (max-width: 640px) {
+  .launcher-card {
+    padding: 14px 14px 16px;
+  }
+
+  .hud-toolbar {
+    top: 4px;
+    left: 4px;
+    gap: 4px;
+  }
+
+  .hud-toolbar button {
+    padding: 3px 7px;
+    font-size: 0.72rem;
+  }
+}
